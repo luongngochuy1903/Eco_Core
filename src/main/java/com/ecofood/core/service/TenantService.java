@@ -2,6 +2,7 @@ package com.ecofood.core.service;
 
 import com.ecofood.core.dto.DomainAvailabilityResponse;
 import com.ecofood.core.dto.PageResponse;
+import com.ecofood.core.dto.TenantDirectoryEntryResponse;
 import com.ecofood.core.dto.TenantLoginInfoResponse;
 import com.ecofood.core.dto.TenantOnboardRequest;
 import com.ecofood.core.dto.TenantOnboardResponse;
@@ -60,11 +61,24 @@ public interface TenantService {
   PageResponse<TenantResponse> listTenantDirectory(int page, int size, String sort, String search);
 
   /**
+   * The "Tenant" sub-tab's rows (GET /api/v1/tenants/directory): the same
+   * role-scoped page as listTenantDirectory, each row also carrying its
+   * parent tenant ("Belongs to"). includeRegional=true additionally lets an
+   * ENTERPRISE tenant see its Regional Enterprises (linked through the
+   * Enterprise records' OWN/BELONGTO relations, not a tenant relation) and
+   * their sub-tenants. Other directory consumers keep includeRegional=false,
+   * because their own validation still uses the self + direct sub-tenant scope.
+   */
+  PageResponse<TenantDirectoryEntryResponse> listTenantDirectoryEntries(
+      int page, int size, String sort, String search, boolean includeRegional);
+
+  /**
    * Updates exactly the fields the frontend's edit form exposes as editable
    * — tenantName and contact (see TenantUpdateRequest javadoc for why it's
    * this narrow). Role-scoped like listTenantDirectory: SYSTEM may update
    * any tenant; ENTERPRISE/MASTER_TENANT/TENANT may only update their own
-   * tenant or (for ENTERPRISE/MASTER_TENANT) one of its sub-tenants —
+   * tenant or (for ENTERPRISE/MASTER_TENANT) one of its sub-tenants — an
+   * ENTERPRISE tenant also its Regional Enterprises and their sub-tenants —
    * unlike the read-only directory, a TENANT-level caller can ONLY ever
    * update itself, never a sub-tenant (it has none); CUSTOMER/NONE are
    * rejected entirely. Throws if the tenant doesn't exist or the caller
