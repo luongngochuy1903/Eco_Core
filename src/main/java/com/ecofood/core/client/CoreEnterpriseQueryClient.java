@@ -2,7 +2,9 @@ package com.ecofood.core.client;
 
 import com.ecofood.core.dto.EnterpriseResponse;
 import com.ecofood.core.service.EnterpriseQueryService;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,5 +25,9 @@ public class CoreEnterpriseQueryClient {
 
   public List<String> dashboardChildEnterpriseIds(String enterpriseId) {
     return enterpriseQueryService.dashboardChildEnterpriseIds(enterpriseId);
+  }
+
+  public Map<String, List<String>> dashboardChildEnterpriseIds(Collection<String> enterpriseIds) {
+    return enterpriseQueryService.dashboardChildEnterpriseIds(enterpriseIds);
   }
 }

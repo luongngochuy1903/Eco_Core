@@ -10,6 +10,9 @@ public interface PropositionService {
 
     PropositionResponse update(String id, PropositionUpdateRequest request);
 
+    /** Appends one more Product to this Proposition's product list — additive only, no removal. */
+    PropositionResponse addProduct(String id, PropositionAddProductRequest request);
+
     PropositionResponse addPlan(String id, PlanRequest request);
 
     PropositionResponse updatePlan(String id, String planId, PlanRequest request);

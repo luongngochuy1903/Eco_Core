@@ -13,6 +13,7 @@ import jakarta.validation.constraints.*;
  */
 public record PlanRequest(
         @NotNull @Min(0) Long expectedRevision,
+        @NotBlank String productId,
         @NotNull @Min(1) Integer productVersion,
         @NotBlank String name,
         String description,

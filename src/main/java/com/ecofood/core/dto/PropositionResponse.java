@@ -8,7 +8,7 @@ public record PropositionResponse(
         Long revision,
         String enterpriseId,
         String enterpriseName,
-        String productId,
+        List<String> productIds,
         PropositionDefinition definition,
         List<PlanResponse> plans,
         List<EconomicMetricsRequest> actualMetrics,

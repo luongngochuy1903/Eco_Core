@@ -1,7 +1,9 @@
 package com.ecofood.core.service;
 
 import com.ecofood.core.dto.EnterpriseResponse;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Plain same-module-facing interface, implemented by enterprise's
@@ -24,4 +26,12 @@ public interface EnterpriseQueryService {
 
   /** Dashboard-only ownership lookup, accepting the reciprocal OW/BL relationship. */
   List<String> dashboardChildEnterpriseIds(String enterpriseId);
+
+  /**
+   * Same resolution as {@link #dashboardChildEnterpriseIds}, batched — a
+   * caller resolving many enterprise ids at once (e.g. building a dashboard
+   * Tenant hierarchy) should use this instead of one call per id, each of
+   * which would otherwise repeat its own full-collection scan.
+   */
+  Map<String, List<String>> dashboardChildEnterpriseIds(Collection<String> enterpriseIds);
 }
