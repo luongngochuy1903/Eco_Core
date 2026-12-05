@@ -14,4 +14,5 @@ public class CoreDashboardAccessClient {
   public List<DashboardActor> authorizedTenants(AccessEntityTypeEnum type) { return service.authorizedTenants(type); }
   public List<DashboardActor> scopedTenants(AccessEntityTypeEnum type, String root) { return service.scopedTenants(type, root); }
   public List<com.ecofood.core.dto.DashboardDtos.Option> selectableTenants(AccessEntityTypeEnum type) { return service.selectableTenants(type); }
+  public com.ecofood.core.dto.DashboardDtos.TenantAccessOptions tenantOptionsAndSelectable(AccessEntityTypeEnum type) { return service.tenantOptionsAndSelectable(type); }
 }

@@ -7,6 +7,7 @@ import com.ecofood.core.enums.PlanStatusEnum;
 public record PlanResponse(
         String id,
         int version,
+        String productId,
         int productVersion,
         String code,
         String name,

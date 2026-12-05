@@ -45,4 +45,5 @@ public final class DashboardDtos {
                         boolean partnerComparisonAllowed) {}
   public record Breakdown(String tenantId, String propositionId, Summary summary) {}
   public record Comparison(Summary summary, List<Breakdown> byTenant, List<Breakdown> byProposition) {}
+  public record TenantAccessOptions(List<DashboardActor> tenantOptions, List<Option> selectableTenants) {}
 }
