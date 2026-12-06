@@ -20,6 +20,7 @@ public interface NotificationView {
   String getStatus();
   Instant getCreatedAt();
   Instant getSentAt();
+  Instant getReadAt();
   Instant getNextAttemptAt();
   Instant getLeaseUntil();
   int getRetryCount();
