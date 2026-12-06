@@ -10,7 +10,7 @@ public final class AuditLogDtos {
 
   public record Event(String actorId, String tenantId, AuditAction action, String controller,
                       Instant timestamp, AuditOutcome outcome, String requestId) {}
-  public record Entry(String id, String actorId, AuditAction action, String module,
+  public record Entry(String id, String actorId, String actorName, AuditAction action, String module,
                       Instant timestamp, AuditOutcome outcome, String requestId) {}
   public record Filter(String actorId, AuditAction action, String module, Instant from, Instant to,
                        AuditOutcome outcome, int page, int size) {}
