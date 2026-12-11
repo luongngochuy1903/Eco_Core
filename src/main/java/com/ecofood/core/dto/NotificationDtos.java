@@ -14,10 +14,6 @@ public final class NotificationDtos {
   }
   @org.springframework.data.annotation.TypeAlias("com.ecofood.app.notification.NotificationRule$Change")
   public record Change(long revision, Instant at, String actor, String action) {}
-  @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
-  public record RuleRequest(String name, String eventType, boolean enabled, NotificationDtos.Recipients recipients,
-                            String subject, String content, Long revision) {}
-  public record EnabledRequest(boolean enabled, long revision) {}
   public record RetryRequest(boolean acknowledgeDuplicateRisk) {}
   public record Page<T>(List<T> content, int page, int size, boolean hasNext) {}
 }
