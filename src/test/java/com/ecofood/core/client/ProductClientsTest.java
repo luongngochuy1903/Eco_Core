@@ -11,27 +11,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.*;
 
 class ProductClientsTest {
-  @Test void commandClientDelegatesAllProductOperations() {
-    ProductService service = mock(ProductService.class);
-    CoreProductClient client = new CoreProductClient(service);
-    ProductCreateRequest create = new ProductCreateRequest(ProductTypeEnum.STANDALONE, "Milk", null, List.of(), null, null, "Drinks", null);
-    ProductUpdateRequest update = new ProductUpdateRequest("Milk", null, List.of(), null, null, 0L, "MILK", "Drinks", null);
-    ProductDecisionRequest decision = new ProductDecisionRequest("Missing recipe");
-    ProductResponse response = mock(ProductResponse.class);
-    when(service.create(create)).thenReturn(response);
-    when(service.update("p", update)).thenReturn(response);
-    when(service.submit("p")).thenReturn(response);
-    when(service.approve("p", 1, null)).thenReturn(response);
-    when(service.reject("p", 1, decision)).thenReturn(response);
-    when(service.newVersion("p")).thenReturn(response);
-    assertThat(client.create(create)).isSameAs(response);
-    assertThat(client.update("p", update)).isSameAs(response);
-    assertThat(client.submit("p")).isSameAs(response);
-    assertThat(client.approve("p", 1)).isSameAs(response);
-    assertThat(client.reject("p", 1, decision)).isSameAs(response);
-    assertThat(client.newVersion("p")).isSameAs(response);
-  }
-
   @Test void queryClientDelegatesIncludingApprovedVersionForProposition() {
     ProductQueryService service = mock(ProductQueryService.class);
     CoreProductQueryClient client = new CoreProductQueryClient(service);

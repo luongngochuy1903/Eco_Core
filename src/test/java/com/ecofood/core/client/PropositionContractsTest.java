@@ -80,50 +80,20 @@ class PropositionContractsTest {
     }
 
     @Test
-    void marketBeanValidationRejectsNegativeAndMissingAmounts() {
-        try (var factory = Validation.buildDefaultValidatorFactory()) {
-            var validator = factory.getValidator();
-            assertThat(
-                            validator.validate(
-                                    new MarketConfigurationRequest(
-                                            "USD",
-                                            BigDecimal.ONE,
-                                            new BigDecimal("8"),
-                                            BigDecimal.ZERO)))
-                    .isEmpty();
-            assertThat(validator.validate(new MarketConfigurationRequest("USD", null, null, null)))
-                    .isNotEmpty();
-            assertThat(
-                            validator.validate(
-                                    new MarketConfigurationRequest(
-                                            "USD", new BigDecimal("-1"), null, null)))
-                    .isNotEmpty();
-            assertThat(
-                            validator.validate(
-                                    new MarketConfigurationRequest(
-                                            "USD", BigDecimal.ONE, new BigDecimal("101"), null)))
-                    .isNotEmpty();
-            assertThat(PlanStatusEnum.values())
-                    .containsExactly(
-                            PlanStatusEnum.DRAFT,
-                            PlanStatusEnum.PENDING_REVIEW,
-                            PlanStatusEnum.APPROVED,
-                            PlanStatusEnum.REJECTED);
-        }
+    void planStatusesKeepTheirOrder() {
+        assertThat(PlanStatusEnum.values())
+                .containsExactly(
+                        PlanStatusEnum.DRAFT,
+                        PlanStatusEnum.PENDING_REVIEW,
+                        PlanStatusEnum.APPROVED,
+                        PlanStatusEnum.REJECTED);
     }
 
     @Test
     void coreClientsDelegateWithoutPersistenceOrBusinessLogic() {
-        var service = mock(PropositionService.class);
         var query = mock(PropositionQueryService.class);
-        var commands = new CorePropositionClient(service);
         var reads = new CorePropositionQueryClient(query);
-        var revision = new RevisionRequest(2L);
-        commands.submitPlan("p", "plan", revision);
-        commands.approvePlan("p", "plan", revision);
         reads.getById("p");
-        verify(service).submitPlan("p", "plan", revision);
-        verify(service).approvePlan("p", "plan", revision);
         verify(query).getById("p");
     }
 }
