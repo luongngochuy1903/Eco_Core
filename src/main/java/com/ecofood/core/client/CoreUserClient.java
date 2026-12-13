@@ -1,9 +1,11 @@
 package com.ecofood.core.client;
 
+import com.ecofood.core.dto.CustomerIdentityDtos;
 import com.ecofood.core.dto.UserCreateRequest;
 import com.ecofood.core.dto.UserResponse;
 import com.ecofood.core.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.stereotype.Service;
 
 /**
@@ -20,5 +22,13 @@ public class CoreUserClient {
 
   public UserResponse createUser(UserCreateRequest request) {
     return userService.createUser(request);
+  }
+
+  public void createCustomer(MongoOperations session, CustomerIdentityDtos.NewCustomer customer) {
+    userService.createCustomer(session, customer);
+  }
+
+  public void provisionCustomerLogin(String customerId) {
+    userService.provisionCustomerLogin(customerId);
   }
 }
