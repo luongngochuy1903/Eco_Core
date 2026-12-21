@@ -27,9 +27,9 @@ import java.util.List;
  * required, actualPrice optional; firstName/lastName/email/phoneNumber/
  * address all optional for invoiceHolder).
  *
- * <p>{@code createCustomer}: when true, submit-transaction auto-links the
- * new Invoice to the Customer account whose email matches the submitted
- * invoiceHolder's {@code email} value — the server enforces that
+ * <p>{@code createCustomer}: when true, submit-transaction links the new
+ * Invoice to the Customer account of the submitted invoiceHolder's
+ * {@code email}, creating that account first when none exists — the server enforces that
  * {@code invoiceHolder}'s {@code email} field is always required (see
  * PlanSaleOrchestratorServiceImpl).
  */

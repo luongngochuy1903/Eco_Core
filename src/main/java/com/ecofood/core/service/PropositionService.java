@@ -27,9 +27,6 @@ public interface PropositionService {
 
     PropositionResponse versionPlan(String id, String planId, RevisionRequest request);
 
-    PropositionCurrencySettingsResponse updateCurrencySettings(
-            PropositionCurrencySettingsRequest request);
-
     /**
      * Called only from an already-authorized Product-approval flow (see
      * ProductServiceImpl.approve) — every Plan, across every Proposition

@@ -1,7 +1,9 @@
 package com.ecofood.core.service;
 import com.ecofood.core.dto.*;
 import com.ecofood.core.enums.*;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 public interface ProductQueryService {
@@ -22,4 +24,10 @@ public interface ProductQueryService {
    * only ever care "is it safe to proceed," not why it isn't.
    */
   boolean isVersionApproved(String productId, int version);
+
+  /**
+   * System-level, no ACL read gate: picture of each Product, keyed by id. Pass only ids the caller is
+   * already authorized to see (e.g. from their own Invoices). Products without a picture are omitted.
+   */
+  Map<String, String> imageUrls(Collection<String> productIds);
 }

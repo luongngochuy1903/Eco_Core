@@ -10,4 +10,5 @@ public interface DashboardQueryService {
   List<DashboardDtos.Summary> trends(DashboardDtos.Selection selection);
   DashboardDtos.Comparison comparison(DashboardDtos.Selection selection);
   DashboardDtos.Filters filters();
+  DashboardDtos.Insights insights(DashboardDtos.Selection selection);
 }
