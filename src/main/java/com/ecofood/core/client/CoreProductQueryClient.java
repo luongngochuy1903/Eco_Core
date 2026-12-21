@@ -2,7 +2,9 @@ package com.ecofood.core.client;
 import com.ecofood.core.dto.*;
 import com.ecofood.core.enums.*;
 import com.ecofood.core.service.ProductQueryService;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,4 +21,5 @@ public class CoreProductQueryClient {
   public ProductResponse getVersion(String id,int version) { return service.getVersion(id,version); }
   public ProductResponse getApprovedVersion(String id,int version) { return service.getApprovedVersion(id,version); }
   public boolean isVersionApproved(String id,int version) { return service.isVersionApproved(id,version); }
+  public Map<String,String> imageUrls(Collection<String> ids) { return service.imageUrls(ids); }
 }

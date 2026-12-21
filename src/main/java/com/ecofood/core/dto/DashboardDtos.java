@@ -45,5 +45,30 @@ public final class DashboardDtos {
                         boolean partnerComparisonAllowed) {}
   public record Breakdown(String tenantId, String propositionId, Summary summary) {}
   public record Comparison(Summary summary, List<Breakdown> byTenant, List<Breakdown> byProposition) {}
+  public record Figures(
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal revenue,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal cost,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal profit,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal marginPercent,
+      long invoices,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal averageInvoice) {}
+  public record MonthFigures(int year, int month,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal revenue,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal cost,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal profit) {}
+  public record CostBreakdown(
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal ingredient,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal packaging,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal labor,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal operation,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal marketing,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal platform) {}
+  public record Ranking(String id, String name, long quantity,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal revenue,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal profit,
+      @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal marginPercent,
+      long invoices, String imageUrl) {}
+  public record Insights(Selection selection, Figures current, Figures previous, List<MonthFigures> months,
+                         CostBreakdown costs, List<Ranking> stores, List<Ranking> products, List<String> notices) {}
   public record TenantAccessOptions(List<DashboardActor> tenantOptions, List<Option> selectableTenants) {}
 }
